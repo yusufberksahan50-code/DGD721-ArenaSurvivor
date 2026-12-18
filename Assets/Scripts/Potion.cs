@@ -1,17 +1,9 @@
-using UnityEngine;
-
-// INCREASES health: the player walks into the potion and gets health back.
-public class Potion : MonoBehaviour
+// CHILD CLASS of Interactable: INCREASES health.
+public class Potion : Interactable
 {
-    [SerializeField] private int healAmount = 25;
-
-    void OnTriggerEnter(Collider other)
+    protected override void Apply(Player player)
     {
-        Player player = other.GetComponent<Player>();
-        if (player != null)
-        {
-            player.Heal(healAmount);
-            Destroy(gameObject); // a potion can be used only once
-        }
+        player.Heal(amount);   // amount comes from the base class (protected)
+        base.Apply(player);    // also do the parent's behaviour: disappear
     }
 }
