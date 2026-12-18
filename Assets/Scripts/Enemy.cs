@@ -1,9 +1,9 @@
 using UnityEngine;
 
-// DECREASES health: the enemy follows the player and hurts them on touch.
-public class Enemy : MonoBehaviour
+// CHILD CLASS of Interactable: DECREASES health.
+// It follows the player and hurts them on touch.
+public class Enemy : Interactable
 {
-    [SerializeField] private int damage = 20;
     [SerializeField] private float speed = 2f;
     [SerializeField] private Player target;   // drag the Player here in the Inspector
 
@@ -24,14 +24,10 @@ public class Enemy : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);
     }
 
-    // Unity calls this when another collider enters our trigger collider
-    void OnTriggerEnter(Collider other)
+    // no base.Apply() here: the enemy must NOT disappear
+    protected override void Apply(Player player)
     {
-        Player player = other.GetComponent<Player>();
-        if (player != null)
-        {
-            player.TakeDamage(damage);
-            transform.position = startPosition; // go back, so it does not hit again at once
-        }
+        player.TakeDamage(amount);
+        transform.position = startPosition; // go back, so it does not hit again at once
     }
 }
